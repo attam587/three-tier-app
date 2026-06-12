@@ -1,0 +1,23 @@
+const express = require('express');
+const cors = require('cors');
+require('dotenv').config();
+
+const todoRoutes = require('./routes/todos');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(cors());
+app.use(express.json());
+
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok' });
+});
+
+app.use('/api/todos', todoRoutes);
+
+app.listen(PORT, () => {
+  console.log(`Backend running on port ${PORT}`);
+});
+
+module.exports = app;
